@@ -1,0 +1,365 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true"
+    CodeBehind="Site.Master.cs"
+    Inherits="QL_KHO_HOSO.SiteMaster" %>
+<%@ Import Namespace="QL_KHO_HOSO" %>
+
+<!DOCTYPE html>
+<html lang="vi">
+<head runat="server">
+<meta charset="utf-8" />
+<title>Hệ thống quản lý tài liệu hồ sơ địa chính</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+<link href="<%= ResolveUrl("~/Content/Site.css") %>" rel="stylesheet" />
+
+<!-- 🔥 LOAD JQUERY TRƯỚC TẤT CẢ -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- 🔥 LOAD SELECT2 SAU JQUERY -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+
+</head>
+
+<body>
+<form runat="server">
+<asp:ScriptManager ID="ScriptManager1" runat="server" />
+
+<div class="header">
+
+    <!-- LEFT -->
+    <div class="header-left">
+        <img src="<%= ResolveUrl("~/Content/logo-khohoso.png") %>" />
+        <div class="header-title">
+            <div class="line1">
+                HỆ THỐNG QUẢN LÝ TÀI LIỆU HỒ SƠ ĐỊA CHÍNH
+            </div>
+            <div class="line2">
+                VĂN PHÒNG ĐĂNG KÝ ĐẤT ĐAI THÀNH PHỐ
+            </div>
+        </div>
+    </div>
+
+    <!-- CENTER -->
+    <div class="header-center">
+    <div class="kho-dropdown">
+        <div class="kho-selected" onclick="toggleKhoMenu()">
+            <span id="khoText"><%= Session["KHO_NAME"] ?? "Chọn kho" %></span>
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+
+        <div class="kho-menu" id="khoMenu">
+            <asp:Repeater ID="rptKho" runat="server">
+                <ItemTemplate>
+                    <div class="kho-item"
+                         onclick="selectKho('<%# Eval("KhoId") %>','<%# Eval("TenKho") %>')">
+                        <%# Eval("TenKho") %>
+                    </div>
+                </ItemTemplate>
+            </asp:Repeater>
+        </div>
+    </div>
+</div>
+
+    <!-- RIGHT -->
+    <div class="header-right">
+        <div class="user-box">
+            <i class="fa-solid fa-user-circle"></i>
+            <span>
+                Xin chào: 
+                <%= Session["FULLNAME"] ?? "Quản trị hệ thống" %>
+            </span>
+
+            <div class="user-menu">
+                <a href="<%= ResolveUrl("~/TaiKhoan/ThongTin.aspx") %>">
+                    <i class="fa-solid fa-id-card"></i>
+                    Thông tin người dùng
+                </a>
+                <a href="<%= ResolveUrl("~/Logout.aspx") %>">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Đăng xuất
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="container">
+
+<div class="sidebar" id="sidebar">
+
+    <!-- Tra cứu -->
+    <% if (HasPermission("TRA_CUU")) { %>
+    <div class="menu-group">
+        <div class="menu-title">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span>Tra cứu</span>
+            <i class="fa-solid fa-chevron-down arrow"></i>
+        </div>
+        <div class="menu-sub">
+            <a href="<%= ResolveUrl("~/TraCuuHoSo.aspx") %>">
+                <i class="fa-regular fa-file-lines"></i>Tra cứu hồ sơ
+            </a>
+        </div>
+    </div>
+    <% } %>
+
+
+    <!-- Cập nhật -->
+    <% if (HasPermission("HOSO_CREATE")) { %>
+    <div class="menu-group">
+        <div class="menu-title">
+            <i class="fa-solid fa-pen-to-square"></i>
+            <span>Cập nhật</span>
+            <i class="fa-solid fa-chevron-down arrow"></i>
+        </div>
+        <div class="menu-sub">
+            <a href="<%= ResolveUrl("~/ThemHoSo.aspx") %>">
+                <i class="fa-solid fa-file-circle-plus"></i>Thêm hồ sơ
+            </a>
+
+            <a href="<%= ResolveUrl("~/DanhSachHoSo.aspx") %>">
+                <i class="fa-solid fa-folder-open"></i>Danh sách
+            </a>
+        </div>
+    </div>
+    <% } %>
+
+
+    <!-- Quản lý -->
+    <% if (HasPermission("KHO_MANAGE")) { %>
+    <div class="menu-group">
+        <div class="menu-title">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Quản lý</span>
+            <i class="fa-solid fa-chevron-down arrow"></i>
+        </div>
+        <div class="menu-sub">
+            <a href="<%= ResolveUrl("~/QuanLy/LoaiHoSo.aspx") %>">
+                <i class="fa-solid fa-tags"></i>Loại hồ sơ
+            </a>
+
+            <a href="<%= ResolveUrl("~/QuanLy/NhomHoSo.aspx") %>">
+                <i class="fa-solid fa-layer-group"></i>Nhóm hồ sơ
+            </a>
+
+            <a href="<%= ResolveUrl("~/QuanLy/Hop.aspx") %>">
+                <i class="fa-solid fa-box-archive"></i>Hộp hồ sơ
+            </a>
+        </div>
+    </div>
+    <% } %>
+
+
+    <!-- Báo cáo -->
+    <% if (HasPermission("BAO_CAO")) { %>
+    <div class="menu-group">
+        <div class="menu-title">
+            <i class="fa-solid fa-chart-column"></i>
+            <span>Báo cáo</span>
+            <i class="fa-solid fa-chevron-down arrow"></i>
+        </div>
+        <div class="menu-sub">
+            <a href="#"><i class="fa-solid fa-file-pdf"></i>Báo cáo</a>
+            <a href="#"><i class="fa-solid fa-chart-pie"></i>Thống kê</a>
+            <a href="#"><i class="fa-solid fa-gauge-high"></i>Dashboard</a>
+        </div>
+    </div>
+    <% } %>
+
+
+    <!-- Quản trị -->
+    <% if (HasPermission("QUAN_TRI")) { %>
+    <div class="menu-group">
+        <div class="menu-title">
+            <i class="fa-solid fa-users-gear"></i>
+            <span>Quản trị</span>
+            <i class="fa-solid fa-chevron-down arrow"></i>
+        </div>
+        <div class="menu-sub">
+            <a href="<%= ResolveUrl("~/QuanTri/NguoiDung.aspx") %>">
+                <i class="fa-solid fa-users"></i>Người dùng
+            </a>
+
+            <a href="<%= ResolveUrl("~/QuanTri/DonVi.aspx") %>">
+                <i class="fa-solid fa-building"></i>Đơn vị
+            </a>
+
+            <a href="<%= ResolveUrl("~/QuanTri/PhongBan.aspx") %>">
+                <i class="fa-solid fa-sitemap"></i>Phòng ban
+            </a>
+
+            <a href="<%= ResolveUrl("~/QuanTri/PhanQuyen.aspx") %>">
+                <i class="fa-solid fa-shield-halved"></i>Phân quyền
+            </a>
+        </div>
+    </div>
+    <% } %>
+
+
+    <!-- TOGGLE -->
+    <div class="sidebar-toggle-inside" onclick="toggleSidebar()">
+        <i class="fa-solid fa-chevron-left"></i>
+    </div>
+
+</div>
+
+<div class="main">
+    <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+</div>
+
+</div>
+
+<div class="footer">
+    <strong>CƠ QUAN CHỦ QUẢN:</strong> VĂN PHÒNG ĐĂNG KÝ ĐẤT ĐAI TP.HCM<br />
+    <strong>Phát triển & vận hành:</strong> Phòng Kỹ thuật Địa chính và Lưu trữ
+</div>
+
+</form>
+<!-- 🔥 SCRIPT CUỐI FILE -->
+<script>
+    function toggleSidebar() {
+        $('#sidebar').toggleClass('collapsed');
+    }
+
+    function initSelect2Global() {
+
+        if (!$.fn || !$.fn.select2) return;
+
+        $('.select2').each(function () {
+
+            if ($(this).data('select2')) {
+                $(this).select2('destroy');
+            }
+
+            $(this).select2({
+                allowClear: true,
+                width: '100%',
+                minimumResultsForSearch: 0,
+                dropdownAutoWidth: true
+            });
+        });
+    }
+
+    $(document).ready(function () {
+
+        // accordion
+        $('.menu-title').on('click', function () {
+            if (!$('#sidebar').hasClass('collapsed')) {
+                $('.menu-group').not($(this).parent()).removeClass('active');
+                $(this).parent().toggleClass('active');
+            }
+        });
+
+        initSelect2Global();
+    });
+
+    // QUAN TRỌNG CHO UPDATE PANEL / MS AJAX
+    if (typeof Sys !== 'undefined') {
+        Sys.Application.add_load(function () {
+            initSelect2Global();
+        });
+    }
+
+    // AUTO FOCUS SEARCH BOX
+    $(document).on('select2:open', function () {
+        setTimeout(function () {
+            const searchField =
+                document.querySelector('.select2-container--open .select2-search__field');
+            if (searchField) searchField.focus();
+        }, 0);
+    });
+</script>
+
+<script>
+    function showToast(message) {
+
+        let toast = document.createElement('div');
+        toast.className = 'toast-message';
+        toast.innerText = message;
+
+        document.getElementById('toastContainer').appendChild(toast);
+
+        setTimeout(() => toast.classList.add('show'), 10);
+
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 300);
+        }, 2500);
+    }
+
+</script>
+<script>
+
+    window.ModalManager = (function () {
+
+        let stack = [];
+
+        function open(url, width = 600, height = 450) {
+
+            let overlay = document.createElement("div");
+            overlay.className = "modal-overlay";
+
+            overlay.innerHTML = `
+            <div class="modal-box">
+                <iframe src="${url}" frameborder="0"></iframe>
+            </div>
+        `;
+
+            document.body.appendChild(overlay);
+            stack.push(overlay);
+        }
+
+        function closeTop() {
+            if (stack.length > 0) {
+                let modal = stack.pop();
+                modal.remove();
+            }
+        }
+
+        function closeAll() {
+            stack.forEach(m => m.remove());
+            stack = [];
+        }
+
+        function count() {
+            return stack.length;
+        }
+
+        return {
+            open,
+            closeTop,
+            closeAll,
+            count
+        };
+
+    })();
+</script>
+<script>
+    function toggleKhoMenu() {
+        const menu = document.getElementById("khoMenu");
+        menu.style.display = menu.style.display === "block" ? "none" : "block";
+    }
+
+    function selectKho(id, name) {
+        document.getElementById("khoText").innerText = name;
+
+        fetch("ChangeKho.ashx?khoId=" + id)
+            .then(() => {
+                window.location.href = "TraCuuHoSo.aspx";
+            });
+    }
+
+    // click ngoài thì đóng
+    document.addEventListener("click", function (e) {
+        const dropdown = document.querySelector(".kho-dropdown");
+        if (!dropdown.contains(e.target)) {
+            document.getElementById("khoMenu").style.display = "none";
+        }
+    });
+</script>
+<div id="toastContainer"></div>
+</body>
+</html>

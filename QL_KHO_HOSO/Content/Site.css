@@ -1,0 +1,3049 @@
+﻿/* =====================================================
+   TRA CỨU HỒ SƠ – FINAL CLEAN (2026)
+   ĐÃ DỌN TRÙNG – GIỮ UI NGUYÊN TRẠNG
+===================================================== */
+
+/* ===== PAGE ===== */
+body {
+    background: #f5f7fb;
+}
+
+.page-header {
+    margin-bottom: 10px;
+    font-size: 18px;
+    font-weight: 800;
+    color: #2169c4;
+    text-transform: uppercase;
+}
+
+/* ===== SEARCH BOX ===== */
+.search-box {
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    background: transparent;
+    border: 1px solid transparent;
+}
+
+    .search-box h4 {
+        margin-bottom: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #0b4ea2;
+    }
+
+    .search-box .row,
+    .search-box .search-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+label {
+    margin-bottom: 2px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.form-control,
+.search-box input,
+.search-box select {
+    width: 100%;
+    height: 34px;
+    padding: 4px 8px;
+    font-size: 13px;
+    border: 1px solid #e3e7f0;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+    .form-control:focus,
+    .search-box input:focus,
+    .search-box select:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 2px rgba(37,99,235,.15);
+        outline: none;
+    }
+
+/* ===== ACTION CENTER ===== */
+.action-center {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.btn-main {
+    min-width: 160px;
+    height: 44px;
+    padding: 0 20px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    box-shadow: none;
+    cursor: pointer;
+    transition: background .15s ease, transform .15s ease;
+}
+
+.btn-save {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+}
+
+    .btn-save:hover {
+        background: #1e40af;
+    }
+
+.btn-clear {
+    background: #fff;
+    color: #dc2626;
+    border: 1px solid #fecaca !important;
+}
+
+    .btn-clear:hover {
+        background: #fff1f2;
+        border-color: #fca5a5 !important;
+    }
+
+/* ===== TABLE GRIDVIEW ===== */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+    .table th {
+        background: #f1f6fd;
+        color: #0b4ea2;
+        font-weight: 600;
+        font-size: 13px;
+        text-align: center;
+        padding: 6px 8px;
+        border: 1px solid #e3e7f0;
+        white-space: nowrap;
+    }
+
+    .table td {
+        padding: 6px 8px;
+        font-size: 13px;
+        vertical-align: middle;
+        border: 1px solid #edf0f6;
+        color: #1f2937;
+    }
+
+    .table tbody tr:nth-child(even) {
+        background: #fbfdff;
+    }
+
+    .table tbody tr:hover {
+        background: #f8fbff;
+    }
+
+/* ===== GRID ACTION ===== */
+.grid-action {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+    .grid-action a {
+        width: 34px;
+        height: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all .15s ease;
+    }
+
+        .grid-action a.act-edit {
+            background: #0d6efd;
+            color: #fff;
+        }
+
+        .grid-action a.act-detail {
+            background: #0dcaf0;
+            color: #fff;
+        }
+
+        .grid-action a.act-delete {
+            background: #dc3545;
+            color: #fff;
+        }
+
+        .grid-action a:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 6px 12px rgba(0,0,0,.15);
+        }
+
+/* =====================================================
+   GRIDVIEW PAGER – FINAL (DUY NHẤT, KHÔNG VIỀN, KHÔNG NỀN)
+===================================================== */
+
+#MainContent_gvHoSo {
+    border: none !important;
+}
+
+    #MainContent_gvHoSo > tbody > tr:last-child {
+        background: transparent !important;
+        border: none !important;
+    }
+
+        #MainContent_gvHoSo > tbody > tr:last-child > td {
+            border: none !important;
+            background: transparent !important;
+            padding: 8px 0 !important;
+        }
+
+            #MainContent_gvHoSo > tbody > tr:last-child > td > table {
+                border: none !important;
+                background: transparent !important;
+                box-shadow: none !important;
+                margin: 0 auto !important;
+            }
+
+                #MainContent_gvHoSo > tbody > tr:last-child > td > table td {
+                    border: none !important;
+                    background: transparent !important;
+                    padding: 0 4px !important;
+                }
+
+                #MainContent_gvHoSo > tbody > tr:last-child > td > table a,
+                #MainContent_gvHoSo > tbody > tr:last-child > td > table span {
+                    min-width: 36px;
+                    height: 36px;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    border: 1px solid #dbe3f0;
+                    background: #fff;
+                    color: #1677ff;
+                    border-radius: 6px;
+                    font-size: 14px;
+                    font-weight: 500;
+                    text-decoration: none;
+                }
+
+                    #MainContent_gvHoSo > tbody > tr:last-child > td > table a:hover {
+                        background: #f0f6ff;
+                        border-color: #1677ff;
+                    }
+
+                #MainContent_gvHoSo > tbody > tr:last-child > td > table span {
+                    background: #1677ff;
+                    color: #fff;
+                    border-color: #1677ff;
+                    border-radius: 50%;
+                    cursor: default;
+                }
+/* ================= FIX: 2 NÚT TÌM KIẾM / XÓA CHUNG HÀNG ================= */
+
+.search-action-center {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 12px !important;
+}
+
+    /* ÉP input submit KHÔNG chiếm full width */
+    .search-action-center input[type="submit"] {
+        width: auto !important;
+        display: inline-flex !important;
+        margin: 0 !important;
+    }
+/* ================= FIX HOVER NÚT XÓA CHỌN ================= */
+
+/* Trạng thái thường */
+.btn-clear,
+input.btn-clear,
+input[type="submit"].btn-clear {
+    background: #dc3545 !important;
+    color: #ffffff !important;
+    border: 1px solid #dc3545 !important;
+    transition: background-color .2s ease, box-shadow .2s ease, transform .15s ease;
+}
+
+    /* Hover */
+    .btn-clear:hover,
+    input.btn-clear:hover,
+    input[type="submit"].btn-clear:hover {
+        background: #bb2d3b !important; /* đỏ đậm hơn */
+        color: #ffffff !important;
+        border-color: #bb2d3b !important;
+        box-shadow: 0 4px 10px rgba(220,53,69,.35);
+        transform: translateY(-1px);
+    }
+/* ================= FIX HOVER NÚT TÌM KIẾM ================= */
+
+/* Nút tìm kiếm */
+.btn-search,
+input.btn-search,
+input[type="submit"].btn-search {
+    transition: background-color .2s ease, box-shadow .2s ease, transform .15s ease;
+}
+
+    /* Hover */
+    .btn-search:hover,
+    input.btn-search:hover,
+    input[type="submit"].btn-search:hover {
+        background: #0b5ed7 !important; /* xanh đậm hơn */
+        box-shadow: 0 4px 10px rgba(13,110,253,.35);
+        transform: translateY(-1px);
+        opacity: 1 !important;
+    }
+/* ================= FIX SECTION TOGGLE (III. THÔNG TIN THỬA ĐẤT) ================= */
+
+a.section-toggle {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    margin-top: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0b4ea2 !important;
+    background: #f4f8ff;
+    border: 1px solid #d6e4ff;
+    border-radius: 8px;
+    text-decoration: none !important; /* 👈 DIỆT GẠCH CHÂN */
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+    /* Hover */
+    a.section-toggle:hover {
+        background: #eaf2ff;
+        border-color: #bcd4ff;
+        color: #0b4ea2 !important;
+    }
+
+    /* Icon mũi tên */
+    a.section-toggle::before {
+        content: "▶";
+        font-size: 13px;
+        transition: transform .2s ease;
+    }
+
+    /* Khi mở */
+    a.section-toggle.open::before {
+        transform: rotate(90deg);
+    }
+/* ===== FIX CHECKBOX – GỌN, MODERN ===== */
+input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0 6px 0 0;
+    vertical-align: middle;
+    cursor: pointer;
+    accent-color: #2563eb; /* xanh government */
+}
+
+    /* Canh label checkbox */
+    input[type="checkbox"] + label,
+    .checkbox label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        cursor: pointer;
+    }
+/* ===== FIX NÚT + THÊM THỬA ĐẤT – GỌN ===== */
+input[type="submit"].btn-add-td {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    padding: 0 !important;
+    font-size: 18px !important;
+    font-weight: 700;
+    border-radius: 6px !important;
+    background: #e5f0ff !important;
+    color: #2563eb !important;
+    border: 1px solid #c7dbff !important;
+    box-shadow: none !important;
+}
+
+    input[type="submit"].btn-add-td:hover {
+        background: #dbe9ff !important;
+        border-color: #2563eb !important;
+    }
+.hoso-layout {
+    display: flex;
+    gap: 16px
+}
+
+.hoso-left {
+    flex: 0 0 58%
+}
+
+.hoso-right {
+    flex: 0 0 42%
+}
+.action-center {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+.btn-fixed {
+    min-width: 140px;
+    padding: 6px 18px;
+}
+.search-box {
+    margin-bottom: 12px;
+    padding: 12px;
+}
+
+    .search-box h4 {
+        margin-bottom: 8px;
+    }
+.grid-action a,
+.grid-action .act-delete {
+    font-size: 18px;
+    margin: 0 6px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.grid-range {
+    display: block;
+    text-align: center;
+    font-weight: 600;
+    color: #0d6efd;
+    margin: 6px 0 10px;
+}
+.hoso-layout {
+    display: flex;
+    gap: 16px;
+}
+
+.hoso-left,
+.hoso-right {
+    width: 50%;
+}
+
+    .hoso-right .table {
+        width: 100%;
+    }
+.btn-fixed {
+    min-width: 160px;
+    padding: 8px 16px;
+}
+.hoso-layout {
+    display: flex;
+    gap: 16px;
+}
+
+.hoso-left {
+    flex: 0 0 48%; /* thu form lại */
+}
+
+.hoso-right {
+    flex: 0 0 52%; /* mở grid ra */
+}
+textarea.form-control {
+    min-height: 64px;
+}
+.search-box .row > div {
+    padding-left: 6px;
+    padding-right: 6px;
+}
+.search-box {
+    margin-bottom: 10px; /* giảm mạnh */
+    padding: 10px 12px;
+}
+
+    .search-box h4 {
+        margin-bottom: 8px;
+    }
+.grid-action.compact {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+}
+
+    .grid-action.compact a,
+    .grid-action.compact .act-delete {
+        width: 26px;
+        height: 26px;
+        line-height: 26px;
+        font-size: 13px;
+        padding: 0;
+        border-radius: 4px;
+        text-align: center;
+    }
+.grid-range {
+    display: block;
+    text-align: center;
+    margin-bottom: 8px;
+    color: #0d6efd;
+    font-weight: 500;
+}
+.btn-fixed {
+    min-width: 140px;
+}
+.hoso-layout {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.hoso-left {
+    flex: 0 0 48%; /* THU FORM LẠI */
+    max-width: 48%;
+}
+
+.hoso-right {
+    flex: 0 0 52%; /* MỞ GRID RA */
+    max-width: 52%;
+}
+.grid-action.compact {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+}
+
+    .grid-action.compact a,
+    .grid-action.compact .act-delete {
+        width: 28px;
+        height: 28px;
+        line-height: 28px;
+        text-align: center;
+        border-radius: 4px;
+        font-size: 14px;
+        padding: 0;
+    }
+
+.act-edit {
+    background: #0d6efd;
+    color: #fff;
+}
+
+.act-detail {
+    background: #0dcaf0;
+    color: #fff;
+}
+
+.act-delete {
+    background: #dc3545;
+    color: #fff;
+    border: none;
+}
+
+    .act-edit:hover,
+    .act-detail:hover,
+    .act-delete:hover {
+        opacity: 0.85;
+    }
+.grid-filter-input {
+    width: 100%;
+    padding: 2px 4px;
+    font-size: 12px;
+    height: 26px;
+}
+.search-box .row {
+    margin-bottom: 8px;
+}
+
+.search-box label {
+    margin-bottom: 2px;
+    font-weight: 500;
+}
+
+.form-control {
+    width: 100%;
+}
+.grid-range {
+    display: block;
+    text-align: center;
+    color: #0d6efd;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+.hoso-block {
+    border: 1px solid #dbe5f1;
+    border-radius: 6px;
+    padding: 14px;
+    background: #fff;
+}
+
+    .hoso-block .search-box {
+        border: none;
+        padding: 10px 0;
+        margin-bottom: 6px;
+    }
+
+        .hoso-block .search-box + .search-box {
+            border-top: 1px dashed #e3eaf3;
+            margin-top: 8px;
+        }
+/* ===== SELECT2 – STYLE HÀNH CHÍNH ===== */
+.select2-container--default .select2-selection--single {
+    height: 34px;
+    border: 1px solid #cfd8e3;
+    border-radius: 6px;
+    font-size: 13px;
+    padding: 2px 6px;
+    background-color: #fff;
+}
+
+    .select2-container--default .select2-selection--single
+    .select2-selection__rendered {
+        line-height: 30px;
+        color: #1f2d3d;
+        padding-left: 6px;
+    }
+
+.select2-container--default .select2-selection__arrow {
+    height: 32px;
+}
+
+.select2-container--default .select2-results__option {
+    font-size: 13px;
+    padding: 6px 10px;
+}
+
+.select2-container--default
+.select2-results__option--highlighted {
+    background-color: #e6f0ff;
+    color: #2169c4;
+}
+
+/* Placeholder */
+.select2-container--default
+.select2-selection--single
+.select2-selection__placeholder {
+    color: #8a97a6;
+    font-style: italic;
+}
+
+/* Khi focus */
+.select2-container--default.select2-container--focus
+.select2-selection--single {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59,130,246,.15);
+}
+/* ===== SELECT2: CANH GIỮA THEO CHIỀU CAO – KHÔNG CANH NGANG ===== */
+
+/* Ô select tổng */
+.select2-container--default .select2-selection--single {
+    height: 34px; /* khớp input thường */
+    border-radius: 6px;
+    border: 1px solid #cfd8e3;
+}
+
+    /* Chữ hiển thị */
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        line-height: 34px; /* CHÌA KHÓA: canh giữa theo chiều cao */
+        padding-left: 10px;
+        padding-right: 32px; /* chừa icon */
+        font-size: 13px;
+        color: #1f2937;
+        text-align: left; /* giữ canh trái */
+    }
+
+    /* Mũi tên */
+    .select2-container--default .select2-selection--single .select2-selection__arrow {
+        height: 34px;
+    }
+
+    /* Dấu x clear */
+    .select2-container--default .select2-selection--single .select2-selection__clear {
+        position: absolute;
+        right: 26px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+/* ===== ACTION BAR ===== */
+.action-bar {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0 14px;
+}
+
+/* ===== BASE BUTTON ===== */
+a.btn-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: "Segoe UI", Arial, sans-serif;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    text-decoration: none !important;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all .15s ease-in-out;
+}
+
+/* ===== PRINT ===== */
+a.btn-print {
+    background: #f5f7fa;
+    color: #1f3a5f;
+    border-color: #cfd8e3;
+}
+
+    a.btn-print:hover {
+        background: #e9eff7;
+        border-color: #9fb3d1;
+    }
+
+/* ===== DOWNLOAD ===== */
+a.btn-download {
+    background: #2563eb;
+    color: #fff;
+}
+
+    a.btn-download:hover {
+        background: #1d4ed8;
+    }
+
+/* ===== ICON ALIGN FIX ===== */
+a.btn-action i {
+    font-size: 14px;
+    line-height: 1;
+}
+/* ===== ACTION BAR ===== */
+.action-bar {
+    display: flex;
+    justify-content: flex-end; /* CANH PHẢI */
+    gap: 10px;
+    margin: 10px 0 14px;
+}
+/* INPUT + SELECT thường */
+.hoso-left .form-control {
+    height: 36px;
+    font-size: 13px;
+}
+
+/* SELECT2 */
+.hoso-left .select2-container .select2-selection--single {
+    height: 36px;
+    display: flex;
+    align-items: center; /* CANH GIỮA THEO CHIỀU CAO */
+}
+
+.hoso-left .select2-selection__rendered {
+    font-size: 13px;
+    line-height: normal;
+}
+
+.hoso-left .select2-selection__arrow {
+    height: 36px;
+}
+.hoso-left label {
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #1f3b64;
+}
+/* Giảm khoảng cách giữa các dòng form */
+.hoso-left .row {
+    margin-bottom: 8px; /* trước đang ~12–16px */
+}
+/* Nén khối thông tin */
+.hoso-left .search-box {
+    padding: 12px 14px;
+    margin-bottom: 14px;
+}
+/* Input + Select gọn hơn */
+.hoso-left .form-control {
+    height: 34px;
+    font-size: 13px;
+}
+
+/* Select2 */
+.hoso-left .select2-container .select2-selection--single {
+    height: 34px;
+}
+
+.hoso-left .select2-selection__arrow {
+    height: 34px;
+}
+/* Nội dung hồ sơ */
+.hoso-left textarea.form-control {
+    min-height: 72px; /* trước ~90–100 */
+}
+/* Header các section */
+.hoso-left h4 {
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+/* Khu vực nút Lưu / Bỏ chọn */
+.hoso-left .action-center {
+    margin-top: 10px;
+    padding-top: 10px;
+}
+/* Siết khoảng cách giữa các dòng */
+.hoso-left .row {
+    margin-bottom: 6px;
+}
+/* Label gọn hơn */
+.hoso-left label {
+    margin-bottom: 3px;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+/* Khối form gọn hơn */
+.hoso-left .search-box {
+    padding: 10px 12px;
+    margin-bottom: 12px;
+}
+/* Input gọn */
+.hoso-left .form-control {
+    height: 32px;
+    padding: 3px 8px;
+    font-size: 13px;
+}
+
+/* Select2 */
+.hoso-left .select2-container .select2-selection--single {
+    height: 32px;
+}
+
+.hoso-left .select2-selection__rendered {
+    line-height: 32px;
+}
+
+.hoso-left .select2-selection__arrow {
+    height: 32px;
+}
+/* Nội dung hồ sơ */
+.hoso-left textarea.form-control {
+    min-height: 64px;
+    padding: 6px 8px;
+}
+/* Date input gọn */
+.hoso-left input[type="date"] {
+    height: 32px;
+    padding: 2px 6px;
+}
+/* Khoảng cách giữa các section */
+.hoso-left .search-box + .search-box {
+    margin-top: 10px;
+}
+/* OPTION: Ẩn label trống khoảng */
+.hoso-left label:empty {
+    display: none;
+}
+/* Xóa khoảng trống phía trên section */
+.hoso-left .search-box {
+    padding-top: 8px;
+}
+
+/* Tiêu đề section không bị đội lên */
+.hoso-left h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    padding-top: 0;
+}
+/* Khoảng cách giữa các khối section */
+.hoso-left .search-box + .search-box {
+    margin-top: 12px;
+}
+/* Section II gọn hơn */
+.hoso-left .search-box h4 {
+    font-size: 14px;
+}
+/* Ép các row trong form left căng đều */
+.hoso-left .row {
+    display: flex;
+    gap: 12px;
+}
+
+/* Các cột con giãn đều */
+.hoso-left [class^="col-"] {
+    flex: 1;
+    max-width: none;
+}
+/* Khoảng cách giữa các dòng */
+.hoso-left .row {
+    margin-bottom: 8px;
+}
+
+/* Riêng textarea */
+.hoso-left textarea.form-control {
+    min-height: 56px;
+}
+/* Siết chiều cao input/select */
+.hoso-left .form-control {
+    height: 32px;
+    font-size: 13px;
+    padding: 4px 8px;
+}
+
+/* Select2 đồng bộ */
+.hoso-left .select2-container .select2-selection--single {
+    height: 32px;
+}
+
+.hoso-left .select2-selection__rendered {
+    line-height: 30px;
+    font-size: 13px;
+}
+/* ===== LAYOUT ===== */
+.user-layout {
+    display: flex;
+    gap: 12px;
+}
+
+.user-left {
+    width: 300px;
+    min-width: 300px;
+}
+
+.user-right {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ===== BOX ===== */
+.box {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.box-header {
+    padding: 10px 12px;
+    font-weight: 600;
+    border-bottom: 1px solid #eee;
+}
+
+.box-body {
+    padding: 10px;
+}
+
+/* ===== TREE ===== */
+.tree-box {
+    height: 560px;
+    overflow-y: auto;
+    font-size: 13px;
+}
+
+.tree-clean ul {
+    padding-left: 16px !important;
+}
+
+.tree-clean li {
+    margin: 2px 0;
+}
+
+.tree-clean a,
+.tree-clean span {
+    white-space: normal;
+    word-break: break-word;
+    display: inline-block;
+    max-width: 100%;
+    color: #0b5ed7;
+}
+
+.tree-clean .aspNetTreeView_SelectedNode {
+    background: #e6f0ff;
+    font-weight: 600;
+    border-radius: 4px;
+    padding: 2px 4px;
+}
+
+/* ===== TOOLBAR ===== */
+.user-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.txt-search {
+    width: 220px;
+    height: 30px;
+    font-size: 13px;
+}
+
+.btn {
+    height: 30px;
+    font-size: 13px;
+    padding: 0 10px;
+}
+
+.btn-search {
+    background: #f1f1f1;
+    border: 1px solid #ccc;
+}
+
+.btn-add {
+    background: #198754;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+}
+
+/* ===== GRID ===== */
+.grid-wrap {
+    overflow-x: auto;
+}
+
+.grid {
+    table-layout: fixed;
+    width: 100%;
+    font-size: 13px;
+}
+
+    .grid th {
+        background: #1f2a33;
+        color: #fff;
+        white-space: nowrap;
+    }
+
+    .grid td {
+        white-space: normal;
+        word-break: break-word;
+        vertical-align: top;
+    }
+
+/* ===== MODAL ===== */
+.modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.4);
+    display: none;
+    z-index: 999;
+}
+
+
+.modal-footer {
+    text-align: right;
+    margin-top: 15px;
+}
+.tree-clean {
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+    .tree-clean ul {
+        padding-left: 16px !important;
+        margin: 0;
+    }
+
+    .tree-clean li {
+        margin: 2px 0;
+    }
+
+    .tree-clean a,
+    .tree-clean span {
+        display: inline-block;
+        max-width: 100%;
+        white-space: normal;
+        word-break: break-word;
+        color: #0b5ed7;
+        text-decoration: none;
+    }
+
+        .tree-clean a:hover {
+            text-decoration: underline;
+        }
+
+    .tree-clean .aspNetTreeView_SelectedNode {
+        background: #e7f1ff;
+        padding: 2px 4px;
+        border-radius: 4px;
+        font-weight: 600;
+    }
+/* TREEVIEW – CHUẨN HÀNH CHÍNH */
+.tree-clean {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+    .tree-clean table {
+        border-collapse: collapse;
+    }
+
+    .tree-clean td {
+        padding: 2px 4px;
+        vertical-align: middle;
+    }
+
+    .tree-clean a {
+        color: #0b5ed7;
+        text-decoration: none;
+        white-space: normal;
+        word-break: break-word;
+        display: inline-block;
+        max-width: 100%;
+    }
+
+        .tree-clean a:hover {
+            text-decoration: underline;
+        }
+
+    /* NODE ĐƯỢC CHỌN */
+    .tree-clean .aspNetTreeView_SelectedNode {
+        background: #e7f1ff;
+        font-weight: 600;
+        border-radius: 4px;
+        padding: 2px 6px;
+    }
+/* ===== LAYOUT ===== */
+.user-layout {
+    display: flex;
+    gap: 12px;
+}
+
+.user-left {
+    width: 300px;
+    border: 1px solid #ccc;
+}
+
+.user-right {
+    flex: 1;
+}
+
+/* ===== TREE ===== */
+.tree-box {
+    max-height: 600px;
+    overflow: auto;
+}
+
+    .tree-box ul {
+        list-style: none;
+        padding-left: 18px;
+    }
+
+    .tree-box a {
+        text-decoration: none;
+        color: #0b62c4;
+        font-size: 13px;
+    }
+
+        .tree-box a:hover {
+            text-decoration: underline;
+        }
+
+/* ===== GRID BUTTON ===== */
+.action-link {
+    margin-right: 6px;
+    color: #0b62c4;
+    cursor: pointer;
+}
+
+/* ===== MODAL ===== */
+.modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: none;
+    z-index: 9999;
+}
+
+
+.modal-footer {
+    margin-top: 15px;
+    text-align: right;
+}
+.modal-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    z-index: 9999;
+    display: none;
+}
+
+/* ===== MODAL OVERLAY ===== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    z-index: 9999;
+}
+
+/* ===== MODAL BOX ===== */
+
+/* ===== HEADER ===== */
+.modal-header {
+    padding: 12px 16px;
+    font-weight: 600;
+    background: #f5f7fa;
+    border-bottom: 1px solid #ddd;
+}
+
+/* ===== BODY ===== */
+.modal-body {
+    padding: 10px 16px;
+    max-height: 55vh;
+    overflow-y: auto;
+}
+
+/* ===== FOOTER ===== */
+.modal-footer {
+    padding: 10px 16px;
+    text-align: right;
+    background: #f5f7fa;
+    border-top: 1px solid #ddd;
+}
+
+/* ===== DON VI ROW ===== */
+.dv-row {
+    padding: 6px 0;
+    border-bottom: 1px dashed #e5e5e5;
+}
+
+.dv-child {
+    margin-left: 20px;
+}
+
+/* ===== PERMISSION LINE ===== */
+.dv-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dv-name {
+    flex: 1;
+    font-weight: 500;
+}
+
+.dv-perm label {
+    margin-right: 10px;
+    white-space: nowrap;
+}
+
+/* ===== BUTTON ===== */
+.modal-footer input[type=submit],
+.modal-footer button {
+    padding: 6px 14px;
+    margin-left: 6px;
+}
+.permission-row {
+    display: flex;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px dashed #ddd;
+    font-size: 14px;
+}
+
+.permission-name {
+    flex: 1;
+    font-weight: 500;
+}
+
+.permission-actions label {
+    margin-right: 10px;
+    white-space: nowrap;
+}
+.user-layout {
+    display: flex;
+    gap: 12px
+}
+
+.user-left {
+    width: 300px
+}
+
+.user-right {
+    flex: 1
+}
+
+.tree-box {
+    max-height: 520px;
+    overflow: auto;
+    border: 1px solid #dcdcdc;
+    padding: 6px;
+    background: #fafafa;
+}
+
+.user-toolbar {
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+    .user-toolbar input {
+        height: 30px;
+        padding: 4px 6px;
+    }
+
+.grid a {
+    margin: 0 4px;
+}
+
+/* ===== MODAL ===== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.modal-header {
+    padding: 12px 16px;
+    font-weight: 600;
+    border-bottom: 1px solid #ddd;
+    background: #f5f6f8;
+}
+
+.modal-body {
+    padding: 10px 16px;
+    overflow: auto;
+}
+
+.modal-footer {
+    padding: 10px 16px;
+    text-align: right;
+    border-top: 1px solid #ddd;
+    background: #f5f6f8;
+}
+
+/* ===== PERMISSION ROW ===== */
+.permission-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px dashed #e0e0e0;
+}
+
+.permission-name {
+    flex: 1;
+    font-weight: 500;
+}
+
+.permission-root .permission-name {
+    font-weight: 600;
+    color: #1f3a5f;
+}
+
+.permission-actions label {
+    margin-right: 10px;
+    white-space: nowrap;
+}
+/* ===== LAYOUT ===== */
+.user-layout {
+    display: flex;
+    gap: 16px;
+}
+
+.user-left {
+    width: 360px;
+}
+
+.user-right {
+    flex: 1;
+}
+
+/* ===== TREE ===== */
+.tree-panel {
+    height: 650px;
+    overflow: auto;
+    border: 1px solid #cfd6df;
+    padding: 10px;
+    background: #f9fafb;
+    font-size: 14px;
+}
+
+    .tree-panel img {
+        vertical-align: middle;
+        margin-right: 4px;
+    }
+
+/* ===== GRID ===== */
+.grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+    .grid th {
+        background: #1f2d3d;
+        color: #fff;
+        padding: 8px;
+    }
+
+    .grid td {
+        padding: 8px;
+        border: 1px solid #ccc;
+    }
+
+    .grid a {
+        color: #0b5ed7;
+        font-weight: 500;
+    }
+
+/* ===== TOOLBAR ===== */
+.user-toolbar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+    .user-toolbar input {
+        height: 34px;
+        width: 260px;
+        padding: 4px 8px;
+    }
+.tree-panel {
+    height: 650px;
+    overflow: auto;
+    border: 1px solid #cfd6df;
+    padding: 10px;
+    background: #f9fafb;
+    font-size: 14px;
+}
+
+    .tree-panel .fa {
+        margin-right: 6px;
+        color: #1f4e79;
+    }
+
+    .tree-panel .pb .fa {
+        color: #198754;
+    }
+.txt-search {
+    height: 32px;
+    width: 260px;
+    padding: 0 8px;
+    border: 1px solid #aaa;
+    border-radius: 3px;
+}
+
+.btn-search {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    width: 36px;
+    border: 1px solid #aaa;
+    background: #f3f3f3;
+    border-radius: 3px;
+    margin-left: 4px;
+    cursor: pointer;
+}
+
+    .btn-search i {
+        color: #0b5ed7;
+    }
+.tree-panel {
+    height: 600px;
+    overflow: auto;
+    border: 1px solid #d0d0d0;
+    padding: 6px;
+    background: #fafafa;
+}
+
+    .tree-panel table {
+        width: 100%;
+    }
+.grid-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+    .grid-table th {
+        background: #246dc7;
+        color: #fff;
+        padding: 8px;
+        border: 1px solid #ccc;
+    }
+
+    .grid-table td {
+        padding: 8px;
+        border: 1px solid #ddd;
+    }
+
+    .grid-table tr:hover {
+        background: #f2f8ff;
+    }
+/* LAYOUT */
+.user-layout {
+    display: flex;
+    gap: 12px;
+    height: calc(100vh - 120px); /* trừ header */
+}
+
+.user-left {
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+}
+
+.user-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* BOX */
+.box {
+    border: 1px solid #dcdcdc;
+    border-radius: 4px;
+    background: #fff;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.box-header {
+    padding: 8px 12px;
+    font-weight: 600;
+    background: #f5f7fa;
+    border-bottom: 1px solid #ddd;
+}
+
+.box-body {
+    flex: 1;
+    overflow: hidden;
+}
+
+/* TREE */
+#donviTree {
+    height: 100%;
+    overflow: auto;
+    padding: 6px 4px;
+}
+
+/* jsTree tuning */
+.jstree-default .jstree-anchor {
+    line-height: 26px;
+    height: 26px;
+    font-size: 14px;
+}
+
+.jstree-default .jstree-icon {
+    margin-right: 4px;
+}
+
+.jstree-wholerow .jstree-wholerow-clicked {
+    background: #cfe8ff !important;
+}
+
+/* TREE TOOLBAR */
+.tree-toolbar {
+    padding: 6px;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    gap: 6px;
+}
+
+    .tree-toolbar button {
+        height: 28px;
+        padding: 0 8px;
+        font-size: 13px;
+    }
+.user-layout {
+    display: flex;
+    gap: 12px;
+    height: 100%;
+}
+
+.user-left {
+    width: 520px
+}
+
+.user-right {
+    flex: 1
+}
+
+.box {
+    border: 1px solid #dcdcdc;
+    background: #fff;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.box-header {
+    padding: 8px 12px;
+    font-weight: 600;
+    background: #f5f7fa;
+    border-bottom: 1px solid #ddd;
+}
+
+.tree-box {
+    flex: 1;
+    overflow: auto;
+    padding: 6px;
+    font-size: 14px;
+}
+
+.user-toolbar {
+    margin-bottom: 8px
+}
+
+    .user-toolbar input {
+        height: 34px;
+        padding: 4px 8px
+    }
+
+    .user-toolbar button {
+        height: 34px
+    }
+
+.grid-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .grid-table th, .grid-table td {
+        border: 1px solid #ddd;
+        padding: 6px;
+    }
+
+    .grid-table th {
+        background: #1f2d3d;
+        color: #fff;
+    }
+
+    .grid-table tbody tr:hover {
+        background: #eef6ff;
+        cursor: context-menu;
+    }
+
+html, body, form {
+    height: 100%;
+}
+
+#MainContent {
+    height: 100%;
+}
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+
+.modal-header {
+    padding: 10px 14px;
+    font-weight: 600;
+    border-bottom: 1px solid #ddd;
+}
+
+.modal-body {
+    padding: 12px;
+}
+
+.modal-footer {
+    padding: 10px;
+    text-align: right;
+    border-top: 1px solid #ddd;
+}
+
+.form-group {
+    margin-bottom: 10px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 6px 8px;
+}
+html, body, form {
+    height: 100%;
+}
+
+.container,
+.main,
+.user-layout,
+.user-left,
+.user-right,
+.box {
+
+}
+.box {
+    display: flex;
+    flex-direction: column;
+}
+
+.box-header {
+    flex: 0 0 auto;
+}
+
+.tree-box {
+    flex: 1 1 auto; /* 🔥 ĂN TOÀN BỘ PHẦN DƯ */
+    overflow-y: auto;
+    overflow-x: auto;
+    min-height: 0; /* 🔥 CHỐT – FIX TRỐNG DƯỚI */
+}
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+}
+
+
+.modal-header {
+    background: #f3f6fa;
+    padding: 12px 16px;
+    font-weight: 600;
+    border-bottom: 1px solid #e1e6ef;
+}
+
+.modal-body {
+    flex: 1;
+    overflow: auto;
+}
+
+.modal-footer {
+    padding: 10px 16px;
+    text-align: right;
+    border-top: 1px solid #e1e6ef;
+}
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #2169c4;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 6px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.2);
+    font-size: 14px;
+    z-index: 999999;
+    opacity: 0;
+    transition: all .3s ease;
+}
+
+    .toast.show {
+        opacity: 1;
+    }
+.chk-permission {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+    .chk-permission label {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        background: #f3f6fa;
+        padding: 6px 10px;
+        border-radius: 6px;
+        border: 1px solid #e1e6ef;
+        cursor: pointer;
+    }
+
+    .chk-permission input {
+        accent-color: #2169c4;
+    }
+/* ===== BASE ===== */
+body {
+    margin: 0;
+    font-family: "Segoe UI",Arial;
+    font-size: 13px;
+    background: #f3f6fa
+}
+
+/* ===== HEADER ===== */
+.header {
+    height: 64px;
+    background: linear-gradient(90deg,#2169c4,#1f5fa5);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0 24px;
+    color: #fff;
+}
+
+.header-left {
+    justify-self: start;
+}
+
+.header-center {
+    justify-self: center;
+}
+
+.header-right {
+    justify-self: end;
+}
+
+/* LEFT */
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 320px;
+}
+
+    .header-left img {
+        height: 48px;
+    }
+
+.header-title {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+    .header-title .line1 {
+        font-size: 17px;
+        font-weight: 800;
+        color: #f2d27a;
+    }
+
+    .header-title .line2 {
+        font-size: 12px;
+        color: #e6f2ff;
+    }
+
+/* CENTER – KHO */
+.header-center {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+    .header-center .select2 {
+        width: 260px !important;
+    }
+
+    .header-center .select2-container {
+        width: 260px !important;
+    }
+/* Dropdown Select2 trong header */
+.select2-container--open {
+    z-index: 10000 !important;
+}
+
+.header .select2-container {
+    margin: 0 auto;
+}
+
+.header {
+    height: 64px;
+    background: linear-gradient(90deg,#2169c4,#1f5fa5);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0 24px;
+    color: #fff;
+}
+
+.header-left {
+    justify-self: start;
+}
+
+.header-center {
+    justify-self: center;
+}
+
+.header-right {
+    justify-self: end;
+}
+/* RIGHT – USER */
+.header-right {
+    min-width: 260px;
+    display: flex;
+    justify-content: flex-end;
+}
+/* ===== LAYOUT ===== */
+.container {
+    display: flex;
+    min-height: calc(100vh - 110px)
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: 180px;
+    background: #f8fbff;
+    border-right: 1px solid #d6e0eb;
+    display: flex;
+    flex-direction: column;
+    transition: .25s;
+}
+
+    .sidebar.collapsed {
+        width: 56px
+    }
+
+/* ===== MENU GROUP ===== */
+.menu-group {
+    margin: 0;
+    border-bottom: 1px solid #e6ecf4;
+    position: relative;
+}
+
+.menu-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    cursor: pointer;
+    color: black;
+}
+
+    .menu-title i {
+        width: 16px;
+        text-align: center
+    }
+
+    .menu-title .arrow {
+        margin-left: auto;
+        font-size: 11px;
+        transition: .2s
+    }
+
+.menu-group.active .arrow {
+    transform: rotate(180deg)
+}
+
+.menu-sub {
+    display: none;
+}
+
+.menu-group.active .menu-sub {
+    display: block
+}
+
+.menu-sub a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    text-decoration: none;
+    color: #243447;
+}
+
+    .menu-sub a i {
+        width: 14px
+    }
+
+    .menu-sub a:hover {
+        background: #e9f2ff;
+        color: #2169c4
+    }
+
+/* ===== COLLAPSED ===== */
+.sidebar.collapsed .menu-title span,
+.sidebar.collapsed .menu-title .arrow {
+    display: none
+}
+
+.sidebar.collapsed .menu-sub {
+    display: none
+}
+
+/* ===== HOVER SUBMENU – VĂN PHÒNG ĐIỆN TỬ ===== */
+.sidebar.collapsed .menu-group:hover > .menu-sub,
+.sidebar.collapsed .menu-group .menu-sub:hover {
+    display: block;
+    position: absolute;
+    left: 100%;
+    top: 0;
+    min-width: 180px;
+    background: #fff;
+    border: 1px solid #d6e0eb;
+    box-shadow: 0 6px 18px rgba(0,0,0,.18);
+    z-index: 9999;
+}
+
+/* ===== TOGGLE ===== */
+.sidebar-toggle-inside {
+    margin-top: auto;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-top: 1px solid #dfe6ef;
+}
+
+    .sidebar-toggle-inside i {
+        transition: .25s
+    }
+
+.sidebar.collapsed .sidebar-toggle-inside i {
+    transform: rotate(180deg)
+}
+
+/* ===== MAIN ===== */
+.main {
+    flex: 1;
+    padding: 20px;
+    background: #fff
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background: linear-gradient(180deg,#1f5fa5,#2169c4);
+    color: #eaf2ff;
+    padding: 12px 24px;
+    font-size: 12px
+}
+
+/* ===== SELECT2 ===== */
+.select2-container--default .select2-selection--single {
+    height: 36px;
+    border-radius: 6px
+}
+
+.select2-selection__rendered {
+    line-height: 34px !important
+}
+
+.select2-selection__clear {
+    right: 26px
+}
+
+.select2-results__option--highlighted {
+    background: #e9f2ff !important;
+    color: #2169c4 !important
+}
+/* ================= CARD / TITLE – GOVERNMENT STYLE ================= */
+
+/* Tiêu đề trang / card lớn */
+.page-header,
+h2, h3, h4,
+.card-title,
+.search-box h4,
+.search-subbox h5 {
+    font-weight: 700;
+    color: #2169c4; /* xanh gov */
+    letter-spacing: 0.2px;
+}
+
+/* Tiêu đề nhóm trong form (I, II, III…) */
+.search-subbox > h5,
+.section-title {
+    font-weight: 700;
+    color: #2169c4;
+}
+
+/* ================= SIDEBAR – MENU CON ================= */
+
+/* Menu con canh vào trong */
+.menu-sub a {
+    padding-left: 26px; /* <<< canh vào 1 khoảng rõ */
+    font-weight: 400; /* chữ thường */
+    color: #1f2937; /* đen xám hành chính */
+}
+
+    /* Icon menu con nhỏ + dịu */
+    .menu-sub a i {
+        font-size: 12.5px;
+        color: #6b7280; /* xám */
+    }
+
+    /* Hover menu con – NHẸ */
+    .menu-sub a:hover {
+        background: #f1f5fb; /* nền rất nhẹ */
+        color: #2169c4; /* xanh gov */
+    }
+
+    /* Khi active (đang đứng trang đó) */
+    .menu-sub a.active {
+        background: #e7f0ff;
+        color: #2169c4;
+        font-weight: 500;
+    }
+
+/* ================= MENU CHA ================= */
+.menu-title {
+    font-weight: 600; /* đậm vừa */
+    color: black;
+}
+
+/* ================= COLLAPSED HOVER ================= */
+.sidebar.collapsed .menu-group:hover .menu-sub a {
+    padding-left: 22px; /* gọn hơn khi popup */
+}
+/* ================= SELECT2 – GOVERNMENT STYLE ================= */
+
+/* Khung select */
+.select2-container--default .select2-selection--single {
+    height: 36px;
+    border-radius: 6px;
+    border: 1px solid #cfd9e6;
+    background: #fff;
+}
+
+/* Text hiển thị */
+.select2-selection__rendered {
+    line-height: 34px !important;
+    padding-left: 10px;
+    padding-right: 46px; /* chừa chỗ cho X + arrow */
+    font-size: 13px;
+    color: #243447;
+}
+
+/* Mũi tên ▼ */
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 34px;
+    right: 6px;
+}
+
+/* NÚT X – SÁT BÊN PHẢI */
+.select2-selection__clear {
+    position: absolute;
+    right: 26px; /* <<< sát ngay trước mũi tên */
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: #6b7280;
+    cursor: pointer;
+}
+
+    .select2-selection__clear:hover {
+        color: #2169c4; /* xanh gov khi hover X */
+    }
+
+/* ================= DROPDOWN ================= */
+
+/* HOVER – XANH GOVERNMENT */
+.select2-container--default
+.select2-results__option--highlighted[aria-selected] {
+    background: #e9f2ff !important;
+    color: #2169c4 !important;
+}
+
+/* OPTION ĐANG CHỌN */
+.select2-container--default
+.select2-results__option[aria-selected="true"] {
+    background: #dbe9ff;
+    color: #2169c4;
+    font-weight: 500;
+}
+
+/* SEARCH BOX TRONG DROPDOWN */
+.select2-search--dropdown .select2-search__field {
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid #cfd9e6;
+    font-size: 13px;
+    padding: 6px 10px;
+}
+/* ===== SELECT2 – FIX CLEAR X SÁT PHẢI ===== */
+
+/* Khung */
+.select2-container--default .select2-selection--single {
+    height: 36px;
+    border-radius: 6px;
+    border: 1px solid #cfd9e6;
+    position: relative;
+}
+
+/* Text */
+.select2-selection__rendered {
+    line-height: 34px !important;
+    padding-left: 10px !important;
+    padding-right: 56px !important; /* chừa CHUẨN cho X + arrow */
+    font-size: 13px;
+    color: #243447;
+}
+
+/* Arrow ▼ */
+.select2-container--default
+.select2-selection--single
+.select2-selection__arrow {
+    height: 34px;
+    width: 20px;
+    right: 6px;
+}
+
+/* ❌ CLEAR – ÉP SÁT PHẢI */
+.select2-selection__clear {
+    position: absolute !important;
+    right: 30px !important; /* <<< SÁT NGAY TRƯỚC ARROW */
+    top: 50% !important;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: #6b7280;
+    cursor: pointer;
+    z-index: 5;
+}
+
+    .select2-selection__clear:hover {
+        color: #2169c4;
+    }
+/* ===== SELECT2 OPTION HOVER – GOV BLUE ===== */
+.select2-container--default
+.select2-results__option--highlighted[aria-selected] {
+    background: #dbe9ff !important; /* xanh gov rõ */
+    color: #2169c4 !important;
+}
+
+/* OPTION ĐANG CHỌN */
+.select2-container--default
+.select2-results__option[aria-selected="true"] {
+    background: #cfe2ff;
+    color: #2169c4;
+    font-weight: 500;
+}
+/* ================= SELECT2 COMPACT – GOVERNMENT STYLE ================= */
+
+/* Box nhỏ nhất có thể */
+.select2-container--default .select2-selection--single {
+    height: 32px !important;
+    padding: 0 4px !important;
+    border-radius: 6px;
+    border: 1px solid #cfd9e6;
+    box-sizing: border-box;
+}
+
+    /* Text căn giữa */
+    .select2-container--default .select2-selection--single
+    .select2-selection__rendered {
+        line-height: 30px !important;
+        padding-left: 6px !important;
+        padding-right: 40px !important; /* CHỪA CHỖ CHO ✕ + ▼ */
+        font-size: 13px;
+        color: #243447;
+    }
+
+    /* MŨI TÊN ▼ – sát mép phải */
+    .select2-container--default .select2-selection--single
+    .select2-selection__arrow {
+        height: 30px !important;
+        right: 2px !important;
+        width: 18px;
+    }
+
+/* NÚT ✕ – ÉP SÁT NGAY TRƯỚC MŨI TÊN */
+.select2-container--default .select2-selection__clear {
+    position: absolute !important;
+    right: 22px !important; /* SÁT RẠT MŨI TÊN */
+    top: 50% !important;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: #6b7280;
+    padding: 0;
+    margin: 0;
+    line-height: 1;
+}
+
+    .select2-container--default .select2-selection__clear:hover {
+        color: #2169c4;
+    }
+
+/* ================= DROPDOWN – XANH GOVERNMENT ================= */
+
+/* Hover */
+.select2-container--default
+.select2-results__option--highlighted {
+    background: #2169c4 !important;
+    color: #ffffff !important;
+    font-weight: 500;
+}
+
+/* Selected */
+.select2-container--default
+.select2-results__option[aria-selected="true"] {
+    background: #e6f0ff !important;
+    color: #2169c4 !important;
+    font-weight: 500;
+}
+
+/* Option text */
+.select2-results__option {
+    font-size: 13px;
+    padding: 6px 10px;
+    color: #243447;
+}
+
+/* Search box trong dropdown */
+.select2-search--dropdown .select2-search__field {
+    height: 30px;
+    padding: 4px 8px;
+    font-size: 13px;
+    border-radius: 4px;
+    border: 1px solid #cfd9e6;
+}
+/* ========== SELECT2 ULTRA COMPACT – NO GAP ========== */
+
+/* Box nhỏ nhất */
+.select2-container--default .select2-selection--single {
+    height: 30px !important;
+    padding: 0 !important;
+    border-radius: 6px;
+    border: 1px solid #cfd9e6;
+}
+
+    /* TEXT – KHÔNG CHỪA KHOẢNG THỪA */
+    .select2-container--default
+    .select2-selection--single
+    .select2-selection__rendered {
+        line-height: 30px !important;
+        padding-left: 6px !important;
+        padding-right: 28px !important; /* CHỈ CHỪA ĐỦ 1 ICON */
+        font-size: 13px;
+        color: #243447;
+    }
+
+    /* MŨI TÊN ▼ – THU NHỎ TỐI ĐA */
+    .select2-container--default
+    .select2-selection--single
+    .select2-selection__arrow {
+        width: 16px !important;
+        right: 4px !important;
+        height: 30px !important;
+    }
+
+/* ✕ CLEAR – ÉP SÁT NGAY SÁT ▼ */
+.select2-container--default
+.select2-selection__clear {
+    position: absolute !important;
+    right: 18px !important; /* DÍNH NGAY TRƯỚC ▼ */
+    top: 50% !important;
+    transform: translateY(-50%);
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+    /* Hover ✕ */
+    .select2-container--default
+    .select2-selection__clear:hover {
+        color: #2169c4;
+    }
+
+/* ========== DROPDOWN – GOVERNMENT COLOR ========== */
+
+/* Hover option */
+.select2-container--default
+.select2-results__option--highlighted {
+    background: #2169c4 !important;
+    color: #fff !important;
+}
+
+/* Selected */
+.select2-container--default
+.select2-results__option[aria-selected="true"] {
+    background: #e6f0ff !important;
+    color: #2169c4 !important;
+    font-weight: 500;
+}
+
+/* Search box */
+.select2-search--dropdown .select2-search__field {
+    height: 30px;
+    padding: 4px 8px;
+    font-size: 13px;
+}
+/* ===== USER BOX ===== */
+.user-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+    .user-box i {
+        font-size: 18px
+    }
+
+.user-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 110%;
+    background: #fff;
+    color: #243447;
+    min-width: 200px;
+    border-radius: 6px;
+    box-shadow: 0 6px 20px rgba(0,0,0,.25);
+    z-index: 9999;
+}
+
+    .user-menu a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        text-decoration: none;
+        color: #243447;
+        font-size: 13px;
+    }
+
+        .user-menu a:hover {
+            background: #eef4ff;
+            color: #2169c4;
+        }
+
+.user-box:hover .user-menu {
+    display: block
+}
+/* ===== SIDEBAR FONT – GOVERNMENT READABLE ===== */
+
+/* Menu cha */
+.menu-title {
+    font-size: 15px; /* ↑ từ 14 */
+    font-weight: 600;
+    padding: 10px 12px; /* nới nhẹ */
+}
+
+    /* Icon menu cha */
+    .menu-title i {
+        font-size: 15px;
+    }
+
+/* Menu con */
+.menu-sub a {
+    font-size: 14px; /* ↑ từ 13 */
+    padding: 8px 14px; /* nới khoảng thở */
+}
+
+    /* Icon menu con */
+    .menu-sub a i {
+        font-size: 13px;
+    }
+/* ===== CARD / SEARCH BOX – SPACE CHUẨN HÀNH CHÍNH ===== */
+
+.search-box,
+.search-subbox,
+.card,
+.card-body {
+    padding: 28px !important; /* ↑ từ 24 */
+}
+
+/* Khoảng cách giữa các khối form */
+.form-group {
+    margin-bottom: 18px; /* ↑ từ ~14 */
+}
+
+/* Tiêu đề trong card */
+.search-box h4,
+.page-header {
+    margin-bottom: 16px;
+}
+/* ===== TABLE – READABLE MODE ===== */
+
+table th {
+    font-size: 14px;
+    padding: 10px 12px;
+}
+
+table td {
+    font-size: 14px;
+    padding: 9px 12px;
+}
+
+#toastContainer {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    z-index: 999999; /* cao hơn modal */
+    pointer-events: none;
+}
+
+.toast-message {
+    background: #2169c4;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 6px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.3);
+    font-size: 14px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all .3s ease;
+}
+
+    .toast-message.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+/* OPTION STYLE – KHÔNG PHÁ LOGIC SELECT2 */
+.select2-container--default .select2-results__option[role="option"] {
+    font-size: 13px;
+    padding: 6px 10px;
+}
+/* ===== KHO DROPDOWN – FLOAT STYLE ===== */
+
+/* ===== KHO DROPDOWN – FLOATING SOFT STYLE ===== */
+
+.kho-dropdown {
+    position: relative;
+    width: 300px;
+}
+
+/* Selected box */
+.kho-selected {
+    background: rgba(255,255,255,0.15); /* nền trắng mờ */
+    backdrop-filter: blur(6px); /* hiệu ứng kính */
+    border-radius: 10px;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-size: 14px;
+    color: #ffffff; /* chữ trắng */
+    border: none; /* ❌ bỏ viền */
+    box-shadow: 0 6px 18px rgba(0,0,0,.25); /* floating nhẹ */
+    transition: all .2s ease;
+}
+
+    /* hover nhẹ */
+    .kho-selected:hover {
+        background: rgba(255,255,255,0.22);
+    }
+
+    /* icon */
+    .kho-selected i {
+        font-size: 12px;
+        opacity: .8;
+    }
+
+/* ===== MENU ===== */
+.kho-menu {
+    position: absolute;
+    top: 115%;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 14px 35px rgba(0,0,0,.25);
+    display: none;
+    overflow: hidden;
+    z-index: 10000;
+    padding: 6px 0;
+}
+
+/* Item */
+.kho-item {
+    padding: 12px 18px;
+    font-size: 14px;
+    color: #243447;
+    cursor: pointer;
+    transition: .2s;
+}
+
+    .kho-item:hover {
+        background: #eef4ff;
+        color: #2169c4;
+    }
+/* MENU */
+.kho-menu {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.2);
+    display: none;
+    overflow: hidden;
+    z-index: 10000;
+}
+
+.kho-item {
+    padding: 12px 16px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+    .kho-item:hover {
+        background: #f1f5fb;
+    }
+
+.header-center {
+    justify-self: center;
+    display: flex;
+    justify-content: center;
+}
+
+.kho-dropdown {
+    width: 280px;
+}
+
+.kho-item.active {
+    background: #e7f0ff;
+    font-weight: 600;
+}
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.modal-box {
+    width: 1200px;
+    max-width: 95vw;
+    height: 85vh;
+    background: #fff;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 40px rgba(0,0,0,.25);
+}
+.modal-body {
+    flex: 1;
+    overflow: auto;
+}
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 100%;
+}
+.app-modal {
+    position: fixed;
+    inset: 0; /* thay cho top/left/width/height */
+    background: rgba(0,0,0,.45);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999999;
+}
+body.modal-open {
+    overflow: hidden;
+}
+.kho-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: 420px; /* chiều cao tối đa */
+    overflow-y: auto; /* bật scroll dọc */
+    overflow-x: hidden;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    z-index: 999;
+}
+.search-subbox {
+    background: #ffffff;
+    border: 1px solid #e3e6f0;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+    .search-subbox h5 {
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: #0d6efd;
+    }
+
+    .search-subbox .row {
+        margin-bottom: 10px;
+    }
+
+    .search-subbox label {
+        font-weight: 500;
+        margin-bottom: 4px;
+        display: block;
+    }
+
+.search-box h4 {
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #0d6efd;
+}
+.doc-title {
+    font-weight: 600;
+    color: #0d6efd;
+    margin-bottom: 2px;
+}
+
+.hoso-link {
+    font-weight: 500;
+}
+.search-box {
+    border: 1px solid #e3e6f0;
+    background: #f8fbff;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+.search-subbox {
+    border: 1px solid #dee2e6;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+    .search-subbox h5 {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #0d6efd;
+    }
+
+.row {
+    margin-bottom: 6px !important;
+}
+
+.col-3,
+.col-4,
+.col-6 {
+    padding-right: 6px;
+    padding-left: 6px;
+}
+
+.search-box label {
+    font-size: 12px;
+    margin-bottom: 2px;
+    font-weight: 500;
+}
+
+.form-control {
+    height: 30px;
+    padding: 3px 8px;
+    font-size: 13px;
+}
+
+.search-action-center {
+    margin-top: 8px;
+    text-align: center;
+}
+
+.btn-search,
+.btn-clear {
+    padding: 5px 14px;
+    font-size: 13px;
+}
+.compact-box {
+    padding: 10px;
+}
+
+    .compact-box label {
+        font-size: 12px;
+        margin-bottom: 2px;
+        font-weight: 500;
+    }
+
+.form-control-sm {
+    height: 28px;
+    font-size: 13px;
+    padding: 3px 8px;
+}
+
+.row.g-2 > * {
+    padding-left: 6px;
+    padding-right: 6px;
+}
+/* Thanh chứa nút */
+.back-bar {
+    margin-bottom: 10px;
+}
+
+/* Nút kiểu iOS */
+.btn-back-ios {
+    background: none;
+    border: none;
+    color: #0d6efd;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 4px 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    /* Hover nhẹ */
+    .btn-back-ios:hover {
+        opacity: 0.75;
+    }
+
+    /* Click cảm giác bấm */
+    .btn-back-ios:active {
+        transform: translateX(-1px);
+    }
+.header-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+/* ===== HEADER ROW – GOVERNMENT FLAT 2026 ===== */
+.header-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* ===== BACK BAR ===== */
+.back-bar {
+    margin: 0;
+}
+
+/* ===== BACK BUTTON – GOV STYLE ===== */
+.btn-back-ios {
+    background: transparent;
+    border: none;
+    color: #1f5ea8; /* xanh gov chuẩn */
+    font-size: 14px;
+    font-weight: 600;
+    padding: 4px 2px;
+    cursor: pointer;
+    transition: color .15s ease;
+}
+
+    .btn-back-ios:hover {
+        color: #174a86; /* xanh đậm hơn nhẹ */
+    }
+
+    .btn-back-ios:active {
+        transform: translateX(-1px);
+    }
+/* ================= GOV 2026 – MODAL USER ================= */
+
+/* Overlay */
+.modal-overlay,
+.app-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.35); /* xám xanh nhẹ */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+}
+
+/* Box */
+.modal-box,
+.app-modal-box {
+    width: 1100px;
+    max-width: 94vw;
+    background: #ffffff;
+    border-radius: 4px; /* giảm bo */
+    box-shadow: 0 12px 32px rgba(0,0,0,.18);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header – xanh gov phẳng */
+.modal-header,
+.app-modal-header {
+    background: #1f4e79; /* gov blue dịu */
+    color: #ffffff;
+    padding: 14px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    border-bottom: none;
+}
+
+    /* Nút X */
+    .modal-header .close,
+    .app-modal-header .close {
+        color: #ffffff;
+        opacity: .85;
+        font-size: 18px;
+    }
+
+        .modal-header .close:hover {
+            opacity: 1;
+        }
+
+/* Body */
+.modal-body,
+.app-modal-body {
+    padding: 22px 24px;
+    background: #f8fafc; /* nền xám rất nhẹ */
+}
+
+/* Footer */
+.modal-footer,
+.app-modal-footer {
+    padding: 14px 24px;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* ===== FORM STYLE ===== */
+
+.modal-body label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 4px;
+}
+
+.modal-body .form-control {
+    height: 34px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px; /* giảm bo */
+    font-size: 13px;
+    padding: 6px 10px;
+    background: #ffffff;
+}
+
+    .modal-body .form-control:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 2px rgba(37,99,235,.12);
+        outline: none;
+    }
+
+/* ===== CHECKBOX ===== */
+
+.modal-body input[type="checkbox"] {
+    accent-color: #1f4e79;
+    width: 16px;
+    height: 16px;
+}
+
+/* ===== BUTTON SAVE ===== */
+
+.btn-save,
+button.btn-save {
+    background: #1f4e79; /* gov blue */
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background .15s ease;
+}
+
+    .btn-save:hover {
+        background: #163a5c;
+    }
+
+/* Bỏ toàn bộ gradient cũ nếu còn */
+.btn-save {
+    background-image: none !important;
+}
+
+/* ================= GRID HEADER – GOV 2026 ================= */
+
+.grid-table thead {
+    background: #2f6fb2; /* xanh gov trung tính */
+}
+
+.grid-table th {
+    background: #2f6fb2;
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 10px 12px;
+    border-right: 1px solid rgba(255,255,255,0.15);
+    border-bottom: 1px solid #2a5f98;
+    text-align: left;
+}
+
+    /* Bỏ viền cuối */
+    .grid-table th:last-child {
+        border-right: none;
+    }
+.grid-table th {
+    background: #e9f2fb;
+    color: #1f4e79;
+    border: 1px solid #d6e4f2;
+}
+/* ================= GOV 2026 BUTTON PRIMARY ================= */
+
+.btn-primary-gov {
+    background: #2f6fb2; /* xanh gov trung tính */
+    color: #ffffff;
+    border: 1px solid #2a5f98;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 4px; /* bo rất nhẹ */
+    transition: all 0.15s ease;
+}
+
+    .btn-primary-gov:hover {
+        background: #285f99;
+        border-color: #244f7e;
+    }
+
+    .btn-primary-gov:active {
+        background: #214e80;
+    }
+
+    .btn-primary-gov:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(47,111,178,0.25);
+    }
+/* Accent - Group Management */
+.btn-accent-group {
+    background: #d47a1f; /* cam đồng trầm */
+    color: #ffffff;
+    border: 1px solid #b86614;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 4px;
+    transition: all 0.15s ease;
+}
+
+    .btn-accent-group:hover {
+        background: #b86614;
+        border-color: #9f560f;
+    }
+
+    .btn-accent-group:active {
+        background: #8e4d0c;
+    }
+
+    .btn-accent-group:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(212,122,31,0.25);
+    }
+/* ============================= */
+/* GOV 2026 – Group Accent Btn  */
+/* ============================= */
+
+button.btn-accent-group {
+    background: #c96a17; /* cam đồng trầm */
+    color: #fff;
+    border: 1px solid #a85712;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 4px;
+    transition: all 0.15s ease;
+}
+
+    button.btn-accent-group:hover {
+        background: #a85712;
+        border-color: #8f470d;
+    }
+
+    button.btn-accent-group:active {
+        background: #7c3e0a;
+    }
+
+    button.btn-accent-group:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(201,106,23,0.25);
+    }
